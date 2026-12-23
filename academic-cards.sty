@@ -1,0 +1,81 @@
+% ======================================================================
+%  academic-cards.sty —— 中文学术答辩/汇报 Beamer 卡片与版式宏包
+%
+%  设计目的：与具体高校视觉主题解耦。既可配合 BNU.sty 使用，也可单独
+%            配合其他 Beamer 主题使用（未定义品牌色时自动回退默认蓝）。
+%
+%  三层灰度语义：
+%    navy    (black!90)  主标题与核心正文
+%    subtext (black!80)  卡片说明、步骤描述与应对措施
+%    muted   (black!58)  仅限 \source 底注、图注与次要辅助说明
+%
+%  常用命令：
+%    \key{...}                     主色强调文字
+%    \tagbadge[color]{...}         小徽章标签（勿嵌套在 TikZ \node 内！）
+%    \card[bg]{width}{content}     圆角填充卡片
+%    \topcard[color]{w}{title}{b}  顶边色条白底卡片
+%    \step{01}{title}{desc}        序号步骤条目
+%    \takeaway{...}                底部竖条核心结论（建议控制为单行）
+%    \source{...}                  底部小字文献/口径来源
+%    \items{...}                   宽松项目列表
+%    \dense                        紧凑正文字号
+% ======================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{academic-cards}[2026/12/24 Academic Presentation Card & Layout Macros]
+
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+
+% 若上游主题未定义品牌色，提供通用学术蓝回退值
+\providecolor{bnublue}{RGB}{0,77,160}
+\providecolor{bnulight}{RGB}{0,119,200}
+
+% 语义配色（三层灰度：navy 主文 / subtext 说明 / muted 仅限底注与图注）
+\colorlet{navy}{black!90}
+\colorlet{subtext}{black!80}
+\colorlet{teal}{bnublue}
+\colorlet{muted}{black!58}
+\colorlet{paper}{bnublue!5}
+\colorlet{accent}{bnulight}
+\colorlet{line}{bnublue!22}
+\colorlet{softteal}{teal!55!green!12}
+\colorlet{softorange}{orange!11}
+\colorlet{softblue}{bnublue!9}
+\colorlet{softgray}{black!4}
+\colorlet{barorange}{orange!80!black}
+
+% 学术汇报字号与页边距
+\usefonttheme{serif}
+\setbeamerfont{normal text}{size=\fontsize{12.2}{17.5}\selectfont}
+\setbeamerfont{frametitle}{size=\fontsize{18}{22}\selectfont,series=\bfseries}
+\setbeamerfont{title}{family=\sffamily,size=\fontsize{25.5}{35}\selectfont,series=\bfseries}
+\setbeamerfont{subtitle}{size=\fontsize{13.5}{18}\selectfont}
+\setbeamersize{text margin left=12mm,text margin right=12mm}
+\addtobeamertemplate{frametitle}{}{\vspace{3.8mm}}
+
+% 可复用版式宏
+\newcommand{\key}[1]{{\color{teal}\bfseries #1}}
+% 注意：\tagbadge 内部包含 \tikz，请勿直接嵌套进另一个 tikzpicture 的 \node 中，以免产生异常盒高。
+\newcommand{\tagbadge}[2][teal]{{\tikz[baseline=(X.base)]\node[fill=#1!12,text=#1!85!black,rounded corners=1.6pt,inner xsep=4pt,inner ysep=1.5pt,font=\fontsize{8.5}{10}\selectfont\bfseries] (X) {#2};}}
+\newcommand{\source}[1]{\par\vspace{2.2mm}{\fontsize{7.4}{9.8}\selectfont\color{muted}#1\par}}
+\newcommand{\takeaway}[1]{\par\vspace{3.0mm}\noindent{\color{teal}\rule{1.05mm}{4.6mm}}\hspace{2.2mm}\begin{minipage}{.94\linewidth}\fontsize{11.2}{15.4}\selectfont\bfseries #1\end{minipage}\par}
+\newcommand{\items}[1]{\begin{itemize}\setlength\itemsep{5pt}#1\end{itemize}}
+\newcommand{\step}[3]{\noindent\begin{minipage}[t]{.085\linewidth}{\fontsize{20}{22}\selectfont\color{teal}#1}\end{minipage}\hfill\begin{minipage}[t]{.885\linewidth}\textbf{#2}\par\vspace{0.8mm}{\fontsize{11}{15.2}\selectfont\color{subtext}#3}\end{minipage}\par\vspace{3.4mm}}
+\newcommand{\dense}{\fontsize{11.0}{15.4}\selectfont}
+\newcommand{\card}[3][softblue]{%
+  \begin{tikzpicture}
+    \node[draw=bnublue!22,fill=#1,rounded corners=3pt,inner xsep=8pt,inner ysep=7pt,text width=#2,align=left] {#3};
+  \end{tikzpicture}%
+}
+\newcommand{\topcard}[4][teal]{%
+  \begin{tikzpicture}
+    \node[draw=#1!30,fill=white,rounded corners=2.8pt,inner xsep=6.6pt,inner ysep=4.6pt,text width=#2,align=left,line width=0.55pt] (C) {%
+      {\fontsize{9.8}{12}\selectfont\bfseries\color{#1!85!black}#3}\par\vspace{2.5pt}%
+      {\color{#1!24}\hrule height 0.45pt}\vspace{3pt}%
+      #4%
+    };
+    \fill[#1!85!black] (C.north west) rectangle ([yshift=-2.3pt]C.north east);
+  \end{tikzpicture}%
+}
+
+\endinput

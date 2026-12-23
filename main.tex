@@ -1,0 +1,371 @@
+% !TEX program = xelatex
+% Required engine: XeLaTeX. Overleaf: Settings > Compiler > XeLaTeX.
+\RequirePackage{iftex}
+\RequireXeTeX
+\documentclass[aspectratio=169,12pt]{beamer}
+\geometry{paperwidth=192mm,paperheight=108mm}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage[nosectionpage]{BNU}
+\usepackage{booktabs,tabularx,amsmath,bm,multirow}
+\usepackage{academic-cards}
+
+\title[研究课题简称]{\texorpdfstring{研究课题主标题第一行\\主标题第二行示例}{研究课题主标题示例}}
+\subtitle{博士学位论文开题报告（模板示例）}
+\author[汇报人姓名]{\texorpdfstring{汇报人姓名\qquad 指导教师：某某\ 教授}{汇报人姓名；指导教师：某某教授}}
+\institute[北京师范大学]{北京师范大学\quad 某学部/学院\\某专业\quad 202X级}
+\date{202X年XX月}
+
+\begin{document}
+
+% ==================== P1 封面 ====================
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+% ==================== P2 汇报路径 ====================
+\begin{frame}[t]{汇报路径}
+\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\linewidth}
+  \begin{tikzpicture}
+    \node[draw=teal!28,fill=paper,rounded corners=3pt,text width=7.1cm,minimum height=2.15cm,inner sep=9pt,align=left] {
+      {\fontsize{22}{24}\selectfont\color{teal}\bfseries 01}\quad {\fontsize{14}{17}\selectfont\bfseries 问题提出}\\[4pt]
+      {\fontsize{10.5}{14.5}\selectfont\color{subtext}研究背景、核心研究问题与概念界定}
+    };
+  \end{tikzpicture}\par\vspace{4.5mm}
+  \begin{tikzpicture}
+    \node[draw=teal!28,fill=paper,rounded corners=3pt,text width=7.1cm,minimum height=2.15cm,inner sep=9pt,align=left] {
+      {\fontsize{22}{24}\selectfont\color{teal}\bfseries 03}\quad {\fontsize{14}{17}\selectfont\bfseries 设计与方案}\\[4pt]
+      {\fontsize{10.5}{14.5}\selectfont\color{subtext}总体研究架构、方法模型与分析路径}
+    };
+  \end{tikzpicture}
+\end{column}
+\begin{column}{.48\linewidth}
+  \begin{tikzpicture}
+    \node[draw=teal!28,fill=paper,rounded corners=3pt,text width=7.1cm,minimum height=2.15cm,inner sep=9pt,align=left] {
+      {\fontsize{22}{24}\selectfont\color{teal}\bfseries 02}\quad {\fontsize{14}{17}\selectfont\bfseries 文献与理论}\\[4pt]
+      {\fontsize{10.5}{14.5}\selectfont\color{subtext}文献脉络、理论基础与分析框架}
+    };
+  \end{tikzpicture}\par\vspace{4.5mm}
+  \begin{tikzpicture}
+    \node[draw=teal!28,fill=paper,rounded corners=3pt,text width=7.1cm,minimum height=2.15cm,inner sep=9pt,align=left] {
+      {\fontsize{22}{24}\selectfont\color{teal}\bfseries 04}\quad {\fontsize{14}{17}\selectfont\bfseries 创新与计划}\\[4pt]
+      {\fontsize{10.5}{14.5}\selectfont\color{subtext}预期创新、重难点与应对策略}
+    };
+  \end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ============================================================
+\section{问题提出}
+% ============================================================
+
+% ==================== P3 研究背景（左大标题 + 右双卡） ====================
+\begin{frame}[t]{研究背景：核心现象与研究切入}
+\vspace{-1.5mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.42\linewidth}
+  \vspace{2mm}
+  {\fontsize{20}{29}\selectfont\bfseries 用一句凝练判断\\点明研究对象的核心价值。}\par\vspace{4.5mm}
+  {\fontsize{11}{16.0}\selectfont\color{subtext}简要交代宏观演进脉络与现实情境变化，控制为两至三行短意群。}\par\vspace{4mm}
+  \tagbadge{典型场域}\ {\fontsize{10.5}{14}\selectfont 研究场域名称\\（关键特征一·特征二·特征三）}
+\end{column}
+\begin{column}{.53\linewidth}
+  \card[softblue]{8.2cm}{%
+    {\fontsize{10.6}{15.0}\selectfont 现实情境呈现出的主要差异或张力：}\\[3pt]
+    {\fontsize{10.4}{14.6}\selectfont
+    $\bullet$ \textbf{维度一：}概括正向与受限两类典型表现（Author A，2020）；\\[2pt]
+    $\bullet$ \textbf{维度二：}保持上位抽象表述，核心文献就地标注（张三，2024）。}
+  }\par\vspace{2.5mm}
+  \card[softorange]{8.2cm}{%
+    {\fontsize{11.5}{15}\selectfont\color{orange!65!black}\bfseries 核心追问}\\[3pt]
+    {\fontsize{10.8}{15.0}\selectfont 在特定研究条件下，如何解释这一现象的形成机制与演化路径？}
+  }
+\end{column}
+\end{columns}
+\source{注：推荐在对应要点或图题处就地标注核心文献，无需单设末尾参考文献罗列页。}
+\end{frame}
+
+% ==================== P4 研究问题与总体目标（顶横条 + 三栏 topcard） ====================
+\begin{frame}[t]{研究问题与总体目标}
+\vspace{-1.2mm}
+\begin{tikzpicture}
+  \node[draw=bnublue!22,fill=softblue,rounded corners=3pt,inner xsep=8pt,inner ysep=5pt,text width=16.05cm,align=left] {%
+    \tagbadge{研究问题}\quad
+    {\fontsize{9.9}{13.6}\selectfont\bfseries 在特定情境与条件约束下，核心研究对象呈现何种特征与结构形态，又经由怎样的动态过程演化而来？}%
+  };
+\end{tikzpicture}\par\vspace{2.8mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.318\linewidth}
+  \topcard[teal]{4.75cm}{子研究一（表征与界定）}{%
+    {\fontsize{9.2}{12.8}\selectfont\textbf{核心问题：}如何界定分析单位并建立可靠测量或编码方案？}\par\vspace{3pt}%
+    {\color{line}\hrule height 0.45pt}\vspace{3pt}%
+    {\fontsize{8.8}{12.2}\selectfont\color{subtext}\textbf{目标一：}建立操作化表征框架，完成信度验证。}
+  }
+\end{column}
+\begin{column}{.318\linewidth}
+  \topcard[bnulight]{4.75cm}{子研究二（结构与模式）}{%
+    {\fontsize{9.2}{12.8}\selectfont\textbf{核心问题：}研究对象在多维特征上可归纳出哪些典型模式，分布如何？}\par\vspace{3pt}%
+    {\color{line}\hrule height 0.45pt}\vspace{3pt}%
+    {\fontsize{8.8}{12.2}\selectfont\color{subtext}\textbf{目标二：}识别典型模式谱系并比较条件差异。}
+  }
+\end{column}
+\begin{column}{.318\linewidth}
+  \topcard[orange!80!black]{4.75cm}{子研究三（过程与机制）}{%
+    {\fontsize{9.2}{12.8}\selectfont\textbf{核心问题：}关键前序因素如何分别及交互作用于后续演化过程？}\par\vspace{3pt}%
+    {\color{line}\hrule height 0.45pt}\vspace{3pt}%
+    {\fontsize{8.8}{12.2}\selectfont\color{subtext}\textbf{目标三：}揭示动态作用机制并评估解释范围。}
+  }
+\end{column}
+\end{columns}
+\takeaway{综合讨论：结合跨层次证据与典型案例，检验微观机制对宏观模式的解释范围。}
+\end{frame}
+
+% ==================== P5 核心概念界定（左文右图） ====================
+\begin{frame}[t]{核心概念界定}
+\vspace{-1.6mm}
+\begin{tikzpicture}
+  \node[draw=bnublue!24,fill=softblue,rounded corners=3pt,inner xsep=8pt,inner ysep=3.6pt,text width=16.05cm,align=center] {%
+    \tagbadge{概念谱系}\quad
+    {\fontsize{9.6}{12.4}\selectfont \textbf{上位概念}（学科母题）\quad$\rightarrow$\quad \textbf{理论核心构念}（连接理论框架）\quad$\rightarrow$\quad \key{分析单位}（可观察单元）}%
+  };
+\end{tikzpicture}\par\vspace{2.2mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.53\linewidth}
+  \begin{tikzpicture}
+    \node[draw=teal!32,fill=paper,rounded corners=2.6pt,inner xsep=6.8pt,inner ysep=5.2pt,text width=8.15cm,align=left,line width=0.55pt] {%
+      {\fontsize{9.3}{13.0}\selectfont {\color{teal!90!black}\bfseries 01 · 核心概念一：}用两行以内自然中文界定其本质内涵，避免在概念卡中嵌套 \texttt{\textbackslash tagbadge}（Author A，YYYY）。}%
+    };
+  \end{tikzpicture}\par\vspace{2.2mm}
+  \begin{tikzpicture}
+    \node[draw=bnulight!45,fill=paper,rounded corners=2.6pt,inner xsep=6.8pt,inner ysep=5.2pt,text width=8.15cm,align=left,line width=0.55pt] {%
+      {\fontsize{9.3}{13.0}\selectfont {\color{bnulight!90!black}\bfseries 02 · 核心概念二：}若存在易混近义词（如个体形态与归纳类型），在此简明切分两者边界。}%
+    };
+  \end{tikzpicture}\par\vspace{2.2mm}
+  \begin{tikzpicture}
+    \node[draw=orange!50!black!45,fill=paper,rounded corners=2.6pt,inner xsep=6.8pt,inner ysep=5.2pt,text width=8.15cm,align=left,line width=0.55pt] {%
+      {\fontsize{9.3}{13.0}\selectfont {\color{orange!80!black}\bfseries 03 · 核心概念三：}为后文理论拓展或模型设定提供前置铺垫，避免核心理论突然空降。}%
+    };
+  \end{tikzpicture}
+\end{column}
+\begin{column}{.44\linewidth}
+  \centering
+  % 替换为：\includegraphics[width=\linewidth,height=4.3cm,keepaspectratio]{pic/your-figure.png}
+  \begin{tikzpicture}
+    \node[draw=teal!40,dashed,fill=softgray,rounded corners=3pt,text width=6.4cm,minimum height=4.1cm,align=center,font=\small,text=muted]{%
+      配图占位（建议 16:9 或 16:10）\\[4pt]
+      {\scriptsize 双限：\texttt{width=\textbackslash linewidth}, \texttt{height=4.3cm}, \texttt{keepaspectratio}}%
+    };
+  \end{tikzpicture}\par\vspace{1.0mm}
+  {\fontsize{8.0}{10}\selectfont\color{muted}核心理论模型示意（Author，YYYY）}
+\end{column}
+\end{columns}
+\source{依据：开题报告第 2 章（完整题录见报告文末参考文献）。}
+\end{frame}
+
+% ============================================================
+\section{文献与理论}
+% ============================================================
+
+% ==================== P6 文献综述（双栏图文 1-to-1 对齐） ====================
+\begin{frame}[t]{文献综述（一）：双栏图文一一对应示例}
+\vspace{-1.5mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.488\linewidth}
+  \topcard[teal]{7.45cm}{脉络一：纵向维度}{%
+    {\fontsize{8.9}{12.2}\selectfont 概括该脉络的代表性模型与主要贡献（Author A，YYYY），并点明其落脚粒度与解释边界。}
+  }
+\end{column}
+\begin{column}{.488\linewidth}
+  \topcard[bnulight]{7.45cm}{脉络二：横向维度}{%
+    {\fontsize{8.9}{12.2}\selectfont 概括另一条研究脉络的核心洞察（张三与李四，YYYY）；保持上方卡片与下方配图严格一一对应。}
+  }
+\end{column}
+\end{columns}
+\par\vspace{2.6mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.488\linewidth}
+  \centering
+  \begin{tikzpicture}
+    \node[draw=teal!40,dashed,fill=paper,rounded corners=2.5pt,minimum width=7.2cm,minimum height=3.0cm,align=center,font=\scriptsize,text=muted]{左图占位：对应脉络一（若新图已涵盖旧图，直接替换合并）};
+  \end{tikzpicture}\par\vspace{0.8mm}
+  {\fontsize{8.0}{10}\selectfont\color{muted}代表性模型一（Author，YYYY）}
+\end{column}
+\begin{column}{.488\linewidth}
+  \centering
+  \begin{tikzpicture}
+    \node[draw=bnulight!45,dashed,fill=paper,rounded corners=2.5pt,minimum width=7.2cm,minimum height=3.0cm,align=center,font=\scriptsize,text=muted]{右图占位：对应脉络二（双限防溢出）};
+  \end{tikzpicture}\par\vspace{0.8mm}
+  {\fontsize{8.0}{10}\selectfont\color{muted}代表性模型二（Author，YYYY）}
+\end{column}
+\end{columns}
+\takeaway{两类脉络各有侧重，为进入具体分析单元内部开展研究提供依据。}
+\source{注：中英文姓氏、原著/译文出版年份与合作者连接符（中文语境统一用“与”）须全篇一致。}
+\end{frame}
+
+% ==================== P7 显式坐标 TikZ 机制对比页 ====================
+\begin{frame}[t]{文献综述（二）：显式坐标 TikZ 流程图示例}
+\vspace{-0.5mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.46\linewidth}
+  \textbf{\small 既有研究进展}\par\vspace{2mm}
+  {\fontsize{9.6}{13.8}\selectfont
+  $\bullet$ \key{研究要点一：}简明交代代表性方法或框架如何定义核心对象（Author B 与 Author C，YYYY）。\\[4pt]
+  $\bullet$ \key{研究要点二：}用自然中文说明关键概念或编码体系，精简非必要英文括注（Author D 等，YYYY）。}\par\vspace{4mm}
+  \card[softorange]{7.05cm}{%
+    {\fontsize{9.3}{13}\selectfont\color{orange!65!black}\textbf{解释边界：}点明既有方案在当前研究情境下的局限，直接衔接右侧对比图。}
+  }
+\end{column}
+\begin{column}{.50\linewidth}
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\footnotesize,
+    bx/.style={rounded corners=2.8pt,align=center,inner sep=5pt,line width=0.65pt}]
+    \node[bx,draw=bnublue!60,fill=softblue,text width=7.8cm] (top) at (0,3.35) {
+      \textbf{同一条复合分析对象}\\[1.5pt]
+      {\scriptsize （在此填入简短的真实或示意样本片段）}
+    };
+    \node[bx,draw=orange!70!black,fill=softorange,text width=3.55cm] (L) at (-2.15,1.35) {
+      \textbf{传统单一方案}\\[2pt]
+      {\scriptsize 归为单一类别\\[1pt]\color{orange!65!black}信息折叠与损失}
+    };
+    \node[bx,draw=teal!80!black,fill=softteal,text width=3.55cm] (R) at (2.15,1.35) {
+      \textbf{改进双维方案}\\[2pt]
+      {\scriptsize 维度甲：标签 A\\[-1pt]维度乙：标签 B · C}
+    };
+    \node[bx,draw=teal!45,fill=white,text width=7.8cm] (bot) at (0,-0.65) {
+      {\scriptsize\textbf{方法优势：}保留复合语义信息，同时不破坏底层事件计数}
+    };
+    \draw[->,orange!75!black,line width=0.95pt] (top.south -| L.north) -- (L.north);
+    \draw[->,teal,line width=0.95pt] (top.south -| R.north) -- (R.north);
+    \draw[->,teal,line width=0.95pt] (R.south) -- (bot.north -| R.south);
+  \end{tikzpicture}%
+  }
+\end{column}
+\end{columns}
+\takeaway{采用显式坐标并预留充足通道，可彻底避免节点互压与箭头发虚。}
+\source{绘图建议：并排盒净距 $\ge 0.35\text{cm}$，上下箭头通道 $\ge 0.80\text{cm}$，连线线宽 $0.95\text{pt}$—$1.1\text{pt}$。}
+\end{frame}
+
+% ============================================================
+\section{设计与方案}
+% ============================================================
+
+% ==================== P8 总体研究架构与技术路线 ====================
+\begin{frame}[t]{总体研究架构与技术路线}
+\vspace{-1mm}
+\centering
+\resizebox{!}{6.6cm}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=black!65,rounded corners=3pt,align=center,inner sep=6.5pt,line width=0.65pt},
+  s1/.style={box,fill=teal!8,text width=15.6cm},
+  track/.style={box,text width=6.85cm,minimum height=3.0cm},
+  synth/.style={box,fill=black!5,text width=15.6cm},
+  arr/.style={-{Stealth[length=2.2mm]},thick,draw=black!72}
+]
+  \node[s1] (S1) {
+    {\small\bfseries 研究一 · 对象表征、测量与基础分析}\\[2pt]
+    {\scriptsize 1.\ 边界界定 \ $\to$ \ 2.\ 指标/编码研制 \ $\to$ \ 3.\ 信度核验 \ $\to$ \ 4.\ 描述统计}\\[2.5pt]
+    {\scriptsize\color{teal!85!black}\textbf{方法：}内容分析 \quad$\cdot$\quad 独立双编码 \quad$\cdot$\quad 分层比较}
+  };
+  \node[track,fill=orange!7,below right=0.78cm and 0cm of S1.south west,anchor=north west] (S2) {
+    {\small\bfseries 研究二（中观层面）}\\{\footnotesize\bfseries 多维特征与典型模式识别}\\[3.5pt]
+    {\scriptsize 1.\ 特征提取 \ $\to$ \ 2.\ 标准化缩放\\3.\ 聚类选型 \ $\to$ \ 4.\ 分布比较}\\[4pt]
+    {\scriptsize\color{orange!65!black}\textbf{方法：}网络分析 · 聚类算法 · 回归模型}
+  };
+  \node[track,fill=green!7,below left=0.78cm and 0cm of S1.south east,anchor=north east] (S3) {
+    {\small\bfseries 研究三（微观层面）}\\{\footnotesize\bfseries 动态过程与机制检验}\\[3.5pt]
+    {\scriptsize 1.\ 构建风险/候选集 \ $\to$ \ 2.\ 历史统计量\\3.\ 条件建模 \ $\to$ \ 4.\ 跨期预测}\\[4pt]
+    {\scriptsize\color{green!45!black}\textbf{方法：}事件模型 · 嵌套检验 · 样本外预测}
+  };
+  \node[synth,below=4.55cm of S1] (D) {
+    {\small\bfseries 综合讨论与实践启示}\\[2pt]
+    {\scriptsize 跨层次结果互证 \quad$\cdot$\quad 评估微观机制解释范围 \quad$\cdot$\quad 实践支持与设计启示}
+  };
+  \draw[arr] (S1.south -| S2.north) -- node[left,font=\scriptsize]{输出基础数据与编码} (S2.north);
+  \draw[arr] (S1.south -| S3.north) -- node[right,font=\scriptsize]{输出事件流与特征} (S3.north);
+  \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]},semithick,dashed,draw=black!60] (S2.east) -- node[above,yshift=2pt,font=\scriptsize]{跨层次关联} (S3.west);
+  \draw[arr] (S2.south) -- (D.north -| S2.south);
+  \draw[arr] (S3.south) -- (D.north -| S3.south);
+\end{tikzpicture}%
+}
+\end{frame}
+
+% ==================== P9 研究方法与模型设定（公式 + 四栏递进） ====================
+\begin{frame}[t]{研究方法：条件模型与嵌套检验示例}
+\vspace{-4mm}
+\[
+  P(m\mid d,i,t)=\frac{\exp(\eta_{d,i,m})}{\sum_{m'\in\mathcal{R}_{d,i}(t^-)}\exp(\eta_{d,i,m'})}
+\]
+\vspace{-3.8mm}
+\begin{center}
+  {\fontsize{10}{13}\selectfont $\eta_{d,i,m}$：历史项 $+$ 内容特征 $+$ \key{交互调节项} $+$ 角色变量 $+$ 结构控制 $\bm{Z}_m$}
+\end{center}
+\vspace{-0.5mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.232\linewidth}
+  \begin{tikzpicture}\node[draw=bnublue!22,fill=softgray,rounded corners=3pt,inner xsep=6pt,inner ysep=5pt,text width=3.35cm,minimum height=2.5cm,align=center]{{\fontsize{19}{21}\selectfont\color{teal}$M_0$}\\[1pt]\textbf{\small 基准控制}\\[1.5pt]{\fontsize{8.2}{10.8}\selectfont\color{subtext}时间新近度、位置、长度等结构控制项}};\end{tikzpicture}
+\end{column}
+\begin{column}{.232\linewidth}
+  \begin{tikzpicture}\node[draw=bnublue!22,fill=softblue,rounded corners=3pt,inner xsep=6pt,inner ysep=5pt,text width=3.35cm,minimum height=2.5cm,align=center]{{\fontsize{19}{21}\selectfont\color{teal}$M_1$}\\[1pt]\textbf{\small 加入历史}\\[1.5pt]{\fontsize{8.2}{10.8}\selectfont\color{subtext}既有关系历史与主体角色主效应}};\end{tikzpicture}
+\end{column}
+\begin{column}{.232\linewidth}
+  \begin{tikzpicture}\node[draw=bnublue!22,fill=softblue,rounded corners=3pt,inner xsep=6pt,inner ysep=5pt,text width=3.35cm,minimum height=2.5cm,align=center]{{\fontsize{19}{21}\selectfont\color{teal}$M_2$}\\[1pt]\textbf{\small 加入特征}\\[1.5pt]{\fontsize{8.2}{10.8}\selectfont\color{subtext}前序内容/功能特征主效应}};\end{tikzpicture}
+\end{column}
+\begin{column}{.232\linewidth}
+  \begin{tikzpicture}\node[draw=bnublue!22,fill=softorange,rounded corners=3pt,inner xsep=6pt,inner ysep=5pt,text width=3.35cm,minimum height=2.5cm,align=center]{{\fontsize{19}{21}\selectfont\color{orange!80!black}$M_3$}\\[1pt]\textbf{\small 加入交互}\\[1.5pt]{\fontsize{8.2}{10.8}\selectfont\color{subtext}内容特征 $\times$\\关系历史调节项}};\end{tikzpicture}
+\end{column}
+\end{columns}
+\par\vspace{2.2mm}
+{\fontsize{10}{13.6}\selectfont
+\key{核心检验 (a)}\quad 简述第一项关键系数或边际概率差检验逻辑。\par\vspace{1mm}
+\key{核心检验 (b)}\quad 简述第二项交互效应检验与稳健性对照安排。}
+\source{先以自然语言交代直觉，再给公式与嵌套模型卡片；方法文献（如 Author H，YYYY）就地标注并核对题录。}
+\end{frame}
+
+% ============================================================
+\section{创新与计划}
+% ============================================================
+
+% ==================== P10 预期创新点与重难点（三栏分隔卡） ====================
+\begin{frame}[t]{研究重难点与应对策略}
+\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.318\linewidth}
+  \topcard[orange!80!black]{4.75cm}{难点一 · 分布不均}{%
+    {\fontsize{9.6}{14.0}\selectfont 描述样本在时间阶段或主体角色上的偏斜分布情况（注意数据自包含）。}\par\vspace{4pt}%
+    {\color{line}\hrule height 0.45pt}\vspace{3.5pt}%
+    {\fontsize{9.2}{13.2}\selectfont\color{subtext}\textbf{应对：}分层估计、交叉验证及剔除极端阶段稳健复核。}
+  }
+\end{column}
+\begin{column}{.318\linewidth}
+  \topcard[teal]{4.75cm}{难点二 · 测量信度}{%
+    {\fontsize{9.6}{14.0}\selectfont 复合语义或多标签场景下易出现类别混淆与稀疏组合。}\par\vspace{4pt}%
+    {\color{line}\hrule height 0.45pt}\vspace{3.5pt}%
+    {\fontsize{9.2}{13.2}\selectfont\color{subtext}\textbf{应对：}独立双编码、留出测试集与稀疏项合并降维。}
+  }
+\end{column}
+\begin{column}{.318\linewidth}
+  \topcard[bnulight]{4.75cm}{难点三 · 边界与可见性}{%
+    {\fontsize{9.6}{14.0}\selectfont 短程样本指标退化，以及记录范围与实际注意范围的差异。}\par\vspace{4pt}%
+    {\color{line}\hrule height 0.45pt}\vspace{3.5pt}%
+    {\fontsize{9.2}{13.2}\selectfont\color{subtext}\textbf{应对：}按规模分层对照，并在模型中控制时序与位置因素。}
+  }
+\end{column}
+\end{columns}
+\takeaway{围绕数据分布、测量信度与模型设定三道关口，配套分层核验与稳健性对照。}
+\end{frame}
+
+% ==================== P11 结束致谢页 ====================
+\begin{frame}[plain]
+\centering
+\vspace{4mm}
+\BNUemblem[22mm]\par\vspace{5.5mm}
+{\fontsize{24}{32}\selectfont\heiti\color{bnublue}恳请各位老师批评指正}\par\vspace{6.5mm}
+{\fontsize{13.5}{20}\selectfont 在此用一句凝练双行问句收束核心研究问题，\\回应封面主旨并引导评审提问。}\par\vspace{6.5mm}
+{\small\color{muted}汇报人姓名\quad /\quad 指导教师：某某\ 教授\quad /\quad 202X年XX月}
+\end{frame}
+
+\end{document}

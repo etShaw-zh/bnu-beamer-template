@@ -1,0 +1,261 @@
+% ======================================================================
+%  BNU.sty —— 北京师范大学 Beamer 主题
+%  BNU Beamer Theme for Beijing Normal University
+%
+%  用法 / Usage:
+%    \documentclass[aspectratio=169]{beamer}
+%    \usepackage{ctex}
+%    \usepackage{BNU}
+%
+%  主题选项 / Theme options:
+%    nowatermark    关闭正文页右下角的校徽水印
+%    nosectionpage  不在每节开头自动插入章节页
+%
+%  可直接使用的命令 / Helper macros:
+%    \BNUname[<width>]    师大蓝校名（默认宽 6.4cm）
+%    \BNUemblem[<width>]  校徽（默认宽 1.6cm）
+%
+%  配色 / Colours（依据《北京师范大学视觉形象识别系统》）
+%    师大蓝（深蓝）C100 M70 Y0  …… 标志与中英文校名
+%    师大蓝（浅蓝）C100 M30 Y0  …… 背景与配色
+% ======================================================================
+\mode<presentation>
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{BNU}[2026/11/30 BNU Beamer Theme]
+
+% ---------- 选项 ----------
+\newif\ifBNU@watermark    \BNU@watermarktrue
+\newif\ifBNU@sectionpage  \BNU@sectionpagetrue
+\DeclareOptionBeamer{nowatermark}{\BNU@watermarkfalse}
+\DeclareOptionBeamer{nosectionpage}{\BNU@sectionpagefalse}
+\ProcessOptionsBeamer
+
+% ---------- 依赖 ----------
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+
+% ---------- 配色 ----------
+% 师大蓝（深蓝），取自校徽矢量色值
+\xdefinecolor{bnublue}{RGB}{0,77,160}
+% 师大蓝（浅蓝），Pantone 3005C，用于背景与配色
+\xdefinecolor{bnulight}{RGB}{0,119,200}
+% 校色红，用于警示类内容
+\xdefinecolor{bnured}{RGB}{186,24,42}
+% 导航条稍深一档，与标题栏区分层次
+\colorlet{bnudeep}{bnublue!82!black}
+
+% 正文与结构色
+\setbeamercolor{normal text}{fg=black!90,bg=white}
+\setbeamercolor{structure}{fg=bnublue}
+\setbeamercolor{alerted text}{fg=bnured}
+\setbeamercolor{example text}{fg=bnulight!80!black}
+
+% 封面文字颜色
+\setbeamercolor{title}{fg=black!92}
+\setbeamercolor{subtitle}{fg=bnublue}
+\setbeamercolor{author}{fg=black!85}
+\setbeamercolor{institute}{fg=black!62}
+\setbeamercolor{date}{fg=black!62}
+
+% ---------- 字体 ----------
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large}
+\setbeamerfont{author}{size=\normalsize}
+\setbeamerfont{institute}{size=\small}
+\setbeamerfont{date}{size=\small}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\small,series=\mdseries}
+\setbeamerfont{headline}{size=\scriptsize}
+\setbeamerfont{footline}{size=\scriptsize}
+\setbeamerfont{section title}{size=\huge,series=\bfseries}
+
+% ---------- 内主题 ----------
+\useinnertheme{circles}
+
+% ---------- 顶部导航 ----------
+\setbeamercolor{section in head/foot}{bg=bnudeep,fg=white}
+\setbeamercolor{section in head/foot shaded}{bg=bnudeep,fg=bnudeep!35!white}
+\setbeamertemplate{section in head/foot}{\usebeamercolor[fg]{section in head/foot}\bfseries\insertsectionhead}
+\setbeamertemplate{section in head/foot shaded}{\usebeamercolor[fg]{section in head/foot shaded}\mdseries\insertsectionhead}
+
+% 导航条高度用 pt 固定，避免 ex 随字号变化导致页眉被裁切
+% 节数较多（或无节）时改用「校名 + 节序号」的紧凑样式，避免导航条溢出
+\newcommand{\BNU@navcompact}{%
+  \hbox to\paperwidth{%
+    \rlap{\color{bnudeep}\rule{\paperwidth}{12.6pt}}%
+    \hskip.42cm
+    \raisebox{3.6pt}[0pt][0pt]{%
+      \usebeamerfont{headline}\color{white}\bfseries 北京师范大学}%
+    \hfil
+    \ifnum\c@section=0\else
+      \raisebox{3.6pt}[0pt][0pt]{%
+        \usebeamerfont{headline}\color{white!62!bnudeep}%
+        \insertsectionnumber\,/\,\the\beamer@sectioncount}%
+    \fi
+    \hskip.42cm
+  }%
+}
+\setbeamertemplate{headline}{%
+  \nointerlineskip
+  \ifnum\beamer@sectioncount>6\relax
+    \BNU@navcompact
+  \else
+    \ifnum\beamer@sectioncount=0\relax
+      \BNU@navcompact
+    \else
+      \hbox to\paperwidth{%
+        \rlap{\color{bnudeep}\rule{\paperwidth}{12.6pt}}%
+        \hskip.42cm
+        \raisebox{3.6pt}[0pt][0pt]{%
+          \usebeamerfont{headline}\usebeamercolor[fg]{section in head/foot}%
+          \insertsectionnavigationhorizontal{\dimexpr\paperwidth-0.84cm\relax}{}{}}%
+      }%
+    \fi
+  \fi
+  \nointerlineskip
+  {\color{bnulight}\hrule height 0.9pt}%
+}
+
+% 原有 beamer 调色板，统一为师大蓝，避免其他组件串色
+\setbeamercolor{palette primary}{use=structure,fg=white,bg=structure.fg}
+\setbeamercolor{palette secondary}{use=structure,fg=white,bg=structure.fg!80!black}
+\setbeamercolor{palette tertiary}{use=structure,fg=white,bg=structure.fg!60!black}
+\setbeamercolor{palette quaternary}{fg=white,bg=structure.fg!40!black}
+\setbeamercolor{titlelike}{parent=palette primary}
+
+% ---------- 帧标题 ----------
+\setbeamercolor{frametitle}{bg=bnublue,fg=white}
+\setbeamercolor{bnulightbar}{bg=bnulight}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.0ex,dp=1.4ex,%
+      leftskip=.42cm,rightskip=.42cm]{frametitle}%
+    \usebeamerfont{frametitle}%
+    \ifdefined\heiti\heiti\fi
+    \usebeamercolor[fg]{frametitle}\insertframetitle%
+    \ifx\insertframesubtitle\@empty\else
+      \hspace{0.6em}{\usebeamerfont{framesubtitle}%
+        \usebeamercolor[fg]{frametitle}\insertframesubtitle}%
+    \fi
+  \end{beamercolorbox}%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=1.4pt,dp=0pt]{bnulightbar}\end{beamercolorbox}%
+}
+
+% ---------- 页脚 ----------
+\setbeamercolor{footline}{bg=white,fg=bnublue!85!black}
+\setbeamercolor{author in head/foot}{parent=footline}
+\setbeamercolor{title in head/foot}{parent=footline}
+\setbeamercolor{frame number}{parent=footline}
+
+\setbeamertemplate{footline}{%
+  \nointerlineskip
+  {\color{bnublue!28!white}\hrule height 0.5pt}%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=8.5pt,dp=3.5pt,%
+      leftskip=.42cm,rightskip=.42cm]{footline}%
+    \usebeamerfont{footline}%
+    {\usebeamercolor[fg]{author in head/foot}\insertshortauthor}%
+    \hfill
+    {\usebeamercolor[fg]{title in head/foot}\insertshorttitle}%
+    \hfill
+    {\usebeamercolor[fg]{frame number}%
+      \insertframenumber\,/\,\inserttotalframenumber}%
+  \end{beamercolorbox}%
+}
+
+% ---------- 背景水印 ----------
+% 仅普通帧显示，封面等 plain 帧保持干净
+\setbeamertemplate{background}{%
+  \ifBNU@watermark
+    \ifbeamer@plainframe\else
+      \begin{tikzpicture}[remember picture,overlay]
+        \node[anchor=south east,inner sep=0pt,opacity=0.042]
+          at ([xshift=-0.45cm,yshift=0.72cm]current page.south east)
+          {\includegraphics[width=2.5cm]{pic/bnu_emblem.pdf}};
+      \end{tikzpicture}%
+    \fi
+  \fi
+}
+
+% ---------- 封面 ----------
+\newcommand{\BNUname}[1][6.4cm]{%
+  \includegraphics[width=#1]{pic/BNU_name_blue.pdf}}
+\newcommand{\BNUemblem}[1][1.6cm]{%
+  \includegraphics[width=#1]{pic/bnu_emblem.pdf}}
+
+\setbeamertemplate{title page}{%
+  \vfill
+  \begin{center}
+    \BNUname[5.8cm]\\[0.35cm]
+    {\color{bnulight}\rule{2.4cm}{1.2pt}}\\[0.85cm]
+    {\usebeamerfont{title}\usebeamercolor[fg]{title}%
+      \begin{minipage}{0.86\paperwidth}\centering\inserttitle\end{minipage}\par}
+    \ifx\insertsubtitle\@empty\else
+      \vspace{0.28cm}%
+      {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+    \fi
+  \end{center}
+  \vfill
+  \begin{center}
+    {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}%
+    \vspace{0.22cm}%
+    {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}%
+    \vspace{0.14cm}%
+    {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}%
+  \end{center}
+  \vspace*{0.15cm}%
+}
+
+% ---------- 章节页 ----------
+\setbeamertemplate{section page}{%
+  \begin{center}
+    {\fontsize{64}{64}\selectfont\bfseries\color{bnublue!24}%
+      \ifnum\value{section}<10 0\fi\insertsectionnumber}\\[0.15cm]
+    {\color{bnulight}\rule{1.8cm}{1.4pt}}\\[0.55cm]
+    {\usebeamerfont{section title}\color{bnublue}%
+      \begin{minipage}{0.86\paperwidth}\centering\insertsectionhead\end{minipage}}%
+  \end{center}
+}
+
+\ifBNU@sectionpage
+  \AtBeginSection[]{%
+    \begin{frame}[c]%
+      \sectionpage
+    \end{frame}%
+  }
+\fi
+
+% ---------- 目录 ----------
+\setbeamertemplate{section in toc}[circle]
+\setbeamercolor{section number projected}{bg=bnublue,fg=white}
+\setbeamertemplate{subsection in toc}[default]
+\setbeamerfont{section in head/foot}{size=\scriptsize,series=\bfseries}
+\setbeamerfont{section in toc}{series=\bfseries}
+\setbeamerfont{subsection in toc}{size=\small}
+
+% ---------- 列表与强调 ----------
+\setbeamercolor{item}{fg=bnublue}
+\setbeamercolor{subitem}{fg=bnulight}
+\setbeamercolor{item projected}{bg=bnublue,fg=white}
+\setbeamercolor{subitem projected}{bg=bnulight,fg=white}
+\setbeamerfont{itemize/enumerate body}{size=\normalsize}
+\setbeamerfont{itemize/enumerate subbody}{size=\small}
+
+% ---------- 区块 ----------
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamercolor{block title}{bg=bnublue,fg=white}
+\setbeamercolor{block body}{bg=bnublue!6,fg=black!88}
+\setbeamercolor{block title example}{bg=bnulight,fg=white}
+\setbeamercolor{block body example}{bg=bnulight!8,fg=black!88}
+\setbeamercolor{block title alerted}{bg=bnured,fg=white}
+\setbeamercolor{block body alerted}{bg=bnured!7,fg=black!88}
+
+% ---------- 其他 ----------
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{navigation symbols}{}
+\hypersetup{colorlinks=true,linkcolor=bnublue,urlcolor=bnulight,citecolor=bnublue}
+
+\mode
+<all>
